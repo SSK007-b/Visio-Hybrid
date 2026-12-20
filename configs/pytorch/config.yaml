@@ -1,0 +1,30 @@
+data:
+  root: data\dataset               # folder with one sub-folder per class (e.g. data/0, data/1)
+  image_size: 50
+  val_split: 0.2
+  num_workers: 4           # PyTorch only
+  seed: 42
+  max_samples: null        # set e.g. 2000 for a quick smoke test (PyTorch)
+
+model:
+  cnn_channels: [32, 64, 128, 128]   # must have 4 entries
+  embed_dim: 128
+  num_heads: 4
+  ff_dim: 256
+  num_blocks: 3
+  dropout: 0.1
+  num_classes: 9
+
+train:
+  epochs: 30
+  batch_size: 128
+  lr: 0.0003
+  weight_decay: 0.0001
+  patience: 6              # early stopping on val loss (TF) / val macro-F1 (PyTorch)
+  use_class_weights: true
+  amp: true                # PyTorch, CUDA only
+  debug_batches: null      # TF only: e.g. 20 for a smoke test
+
+paths:
+  checkpoints: pytorch/checkpoints
+  outputs: pytorch/outputs

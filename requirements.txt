@@ -1,0 +1,10 @@
+torch>=2.3
+torchvision
+tensorflow>=2.13
+numpy
+scikit-learn
+seaborn
+matplotlib
+pyyaml
+tqdm
+pillow
